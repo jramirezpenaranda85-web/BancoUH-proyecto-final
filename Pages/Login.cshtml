@@ -1,0 +1,20 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Login";
+    ViewData["MainClass"] = "login";
+}
+
+<h1>Inicio de sesión</h1>
+
+<form method="post">
+    <label asp-for="Correo">Correo electrónico</label>
+    <input asp-for="Correo" type="email" maxlength="100" />
+
+    <label asp-for="Contrasena">Contraseña</label>
+    <input asp-for="Contrasena" type="password" maxlength="128" />
+
+    <br />
+    <input type="submit" value="Ingresar" />
+    <span class="msg">@Model.Mensaje</span>
+</form>

@@ -1,0 +1,26 @@
+@model CatalogoBase
+
+<div class="scroll">
+    @if (Model.Tabla != null)
+    {
+        <table>
+            <tr>
+                <th></th>
+                @foreach (System.Data.DataColumn c in Model.Tabla.Columns)
+                {
+                    <th>@c.ColumnName</th>
+                }
+            </tr>
+            @foreach (System.Data.DataRow r in Model.Tabla.Rows)
+            {
+                <tr>
+                    <td><a href="?handler=Seleccionar&id=@(r[Model.Llave])">Seleccionar</a></td>
+                    @foreach (System.Data.DataColumn c in Model.Tabla.Columns)
+                    {
+                        <td>@(r[c] is DateTime fecha ? fecha.ToString("yyyy-MM-dd") : r[c].ToString())</td>
+                    }
+                </tr>
+            }
+        </table>
+    }
+</div>

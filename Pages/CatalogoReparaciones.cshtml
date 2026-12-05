@@ -1,0 +1,42 @@
+@page
+@model CatalogoReparacionesModel
+@{
+    ViewData["Title"] = "CatalogoReparaciones";
+}
+
+<h1>Reparaciones</h1>
+<p>Seleccione un registro o ingrese sus datos. Los identificadores se asignan manualmente.</p>
+
+<form method="post">
+    <div class="fields">
+        <div>
+            <label asp-for="ReparacionID">ReparacionID</label>
+            <input asp-for="ReparacionID" type="number" />
+        </div>
+        <div>
+            <label asp-for="EquipoID">EquipoID</label>
+            <input asp-for="EquipoID" type="number" />
+        </div>
+        <div>
+            <label asp-for="FechaSolicitud">FechaSolicitud</label>
+            <input asp-for="FechaSolicitud" type="date" />
+        </div>
+        <div>
+            <label asp-for="Estado">Estado</label>
+            <select asp-for="Estado">
+                <option>Pendiente</option>
+                <option>Iniciada</option>
+                <option>Completada</option>
+                <option>Cancelada</option>
+            </select>
+        </div>
+    </div>
+
+    <input type="submit" value="Agregar" asp-page-handler="Agregar" />
+    <input type="submit" value="Actualizar" asp-page-handler="Actualizar" />
+    <input type="submit" value="Eliminar" asp-page-handler="Eliminar" />
+    <input type="submit" value="Consultar" asp-page-handler="Consultar" />
+    <span class="msg">@Model.Mensaje</span>
+</form>
+
+<partial name="_Tabla" model="Model" />

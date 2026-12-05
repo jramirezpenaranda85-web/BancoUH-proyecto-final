@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BancoUH | @ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/Sistema.css" asp-append-version="true" />
+    <link rel="shortcut icon" href="~/favicon.ico" type="image/x-icon" />
+</head>
+<body>
+    <header>
+        <strong>BancoUH · Gestión de reparaciones</strong>
+        @if (Context.Session.GetInt32("AccesoID") != null)
+        {
+            <a asp-page="/Menu">Inicio</a>
+            <form method="post" asp-page="/Logout" style="display:inline">
+                <input type="submit" value="Cerrar sesión" />
+            </form>
+        }
+    </header>
+    <main class="@ViewData["MainClass"]">
+        @RenderBody()
+    </main>
+</body>
+</html>

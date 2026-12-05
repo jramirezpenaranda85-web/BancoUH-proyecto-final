@@ -1,0 +1,37 @@
+@page
+@model CatalogoEquiposModel
+@{
+    ViewData["Title"] = "CatalogoEquipos";
+}
+
+<h1>Equipos</h1>
+<p>Seleccione un registro o ingrese sus datos. Los identificadores se asignan manualmente.</p>
+
+<form method="post">
+    <div class="fields">
+        <div>
+            <label asp-for="EquipoID">EquipoID</label>
+            <input asp-for="EquipoID" type="number" />
+        </div>
+        <div>
+            <label asp-for="TipoEquipo">TipoEquipo</label>
+            <input asp-for="TipoEquipo" type="text" maxlength="100" />
+        </div>
+        <div>
+            <label asp-for="Modelo">Modelo</label>
+            <input asp-for="Modelo" type="text" maxlength="100" />
+        </div>
+        <div>
+            <label asp-for="UsuarioID">UsuarioID</label>
+            <input asp-for="UsuarioID" type="number" />
+        </div>
+    </div>
+
+    <input type="submit" value="Agregar" asp-page-handler="Agregar" />
+    <input type="submit" value="Actualizar" asp-page-handler="Actualizar" />
+    <input type="submit" value="Eliminar" asp-page-handler="Eliminar" />
+    <input type="submit" value="Consultar" asp-page-handler="Consultar" />
+    <span class="msg">@Model.Mensaje</span>
+</form>
+
+<partial name="_Tabla" model="Model" />

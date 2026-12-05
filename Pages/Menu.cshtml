@@ -1,0 +1,17 @@
+@page
+@model MenuModel
+@{
+    ViewData["Title"] = "Menu";
+}
+
+<h1>Panel principal</h1>
+<p>Bienvenido, @Model.Nombre.</p>
+
+<div class="links">
+    <a asp-page="/CatalogoUsuarios">Usuarios</a>
+    <a asp-page="/CatalogoTecnicos">Tecnicos</a>
+    <a asp-page="/CatalogoEquipos">Equipos</a>
+    <a asp-page="/CatalogoReparaciones">Reparaciones</a>
+    <a asp-page="/CatalogoAsignaciones">Asignaciones</a>
+    <a asp-page="/CatalogoDetallesReparacion">DetallesReparacion</a>
+</div>

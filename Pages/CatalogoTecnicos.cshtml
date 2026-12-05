@@ -1,0 +1,33 @@
+@page
+@model CatalogoTecnicosModel
+@{
+    ViewData["Title"] = "CatalogoTecnicos";
+}
+
+<h1>Tecnicos</h1>
+<p>Seleccione un registro o ingrese sus datos. Los identificadores se asignan manualmente.</p>
+
+<form method="post">
+    <div class="fields">
+        <div>
+            <label asp-for="TecnicoID">TecnicoID</label>
+            <input asp-for="TecnicoID" type="number" />
+        </div>
+        <div>
+            <label asp-for="Nombre">Nombre</label>
+            <input asp-for="Nombre" type="text" maxlength="100" />
+        </div>
+        <div>
+            <label asp-for="Especialidad">Especialidad</label>
+            <input asp-for="Especialidad" type="text" maxlength="100" />
+        </div>
+    </div>
+
+    <input type="submit" value="Agregar" asp-page-handler="Agregar" />
+    <input type="submit" value="Actualizar" asp-page-handler="Actualizar" />
+    <input type="submit" value="Eliminar" asp-page-handler="Eliminar" />
+    <input type="submit" value="Consultar" asp-page-handler="Consultar" />
+    <span class="msg">@Model.Mensaje</span>
+</form>
+
+<partial name="_Tabla" model="Model" />

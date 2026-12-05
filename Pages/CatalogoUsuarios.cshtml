@@ -1,0 +1,37 @@
+@page
+@model CatalogoUsuariosModel
+@{
+    ViewData["Title"] = "CatalogoUsuarios";
+}
+
+<h1>Usuarios</h1>
+<p>Seleccione un registro o ingrese sus datos. Los identificadores se asignan manualmente.</p>
+
+<form method="post">
+    <div class="fields">
+        <div>
+            <label asp-for="UsuarioID">UsuarioID</label>
+            <input asp-for="UsuarioID" type="number" />
+        </div>
+        <div>
+            <label asp-for="Nombre">Nombre</label>
+            <input asp-for="Nombre" type="text" maxlength="100" />
+        </div>
+        <div>
+            <label asp-for="CorreoElectronico">CorreoElectronico</label>
+            <input asp-for="CorreoElectronico" type="text" maxlength="100" />
+        </div>
+        <div>
+            <label asp-for="Telefono">Telefono</label>
+            <input asp-for="Telefono" type="text" maxlength="20" />
+        </div>
+    </div>
+
+    <input type="submit" value="Agregar" asp-page-handler="Agregar" />
+    <input type="submit" value="Actualizar" asp-page-handler="Actualizar" />
+    <input type="submit" value="Eliminar" asp-page-handler="Eliminar" />
+    <input type="submit" value="Consultar" asp-page-handler="Consultar" />
+    <span class="msg">@Model.Mensaje</span>
+</form>
+
+<partial name="_Tabla" model="Model" />
